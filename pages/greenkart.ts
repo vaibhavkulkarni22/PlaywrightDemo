@@ -17,7 +17,7 @@ export class GreenKart {
 
 
 
-  constructor(page: any) {
+  constructor(page: any) {  
     this.page = page;
     this.appUrl = "https://rahulshettyacademy.com/seleniumPractise/#/";
     this.searchItem = page.locator("//input[@placeholder='Search for Vegetables and Fruits']");
@@ -37,6 +37,7 @@ export class GreenKart {
 
     async addItemsToCart() {
         await this.searchItem.fill("Tomato");
+        await this.searchButton.waitFor({ state: "visible" });
         await this.searchButton.click();
         await this.page.waitForTimeout(3000);
     }
@@ -71,8 +72,8 @@ export class GreenKart {
         await this.page.waitForTimeout(3000);
     }   
     async placeOrder() {
+        await expect(this.placeOrderButton).toBeVisible();
         await this.placeOrderButton.click();
-        await this.page.waitForTimeout(3000);
     }   
 
     async selectCountryAndAcceptTerms() {

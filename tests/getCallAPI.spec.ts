@@ -41,10 +41,6 @@ test("Test GET API", async ({request}) => {
    
     const respheaders_cookie = respheader['set-cookie']; // get cookies from headers
     console.log("API Response cookies: ", respheaders_cookie);
-
-    
-    
-    
     
     expect(respjson.title).toBe("sunt aut facere repellat provident occaecati excepturi optio reprehenderit");
 

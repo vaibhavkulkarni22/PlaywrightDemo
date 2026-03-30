@@ -1,3 +1,13 @@
+// Dropdown, Checkbox, Radio Buttons, Multiple Selection
+// Dropdown: A dropdown is a UI element that allows users to select one option from a list of options. 
+// It is typically represented as a button or a text field that, when clicked, displays a list of options for the user to choose from. Dropdowns are commonly used in forms and interfaces to save space and provide a clean way to present multiple choices.
+// Checkbox: A checkbox is a UI element that allows users to select one or more options from a list of options. 
+// It is typically represented as a small square box that can be checked (selected) or unchecked (deselected). 
+// Checkboxes are commonly used in forms and interfaces to allow users to make multiple selections or to indicate a binary choice (e.g., yes/no, true/false).
+// Radio Buttons: Radio buttons are UI elements that allow users to select one option from a group of options. 
+// They are typically represented as small circular buttons that can be selected (filled) or deselected (empty). Radio buttons are commonly used in forms and interfaces when only one option can be selected from a group of choices.
+// Multiple Selection: Multiple selection refers to the ability for users to select more than one option from a list of options. This can be implemented using checkboxes, where users can check multiple boxes, or using a multi-select dropdown, where users can select multiple options from a dropdown
+
 import { test, expect } from "playwright/test";
 
 test.describe("Handle Dropdown, Checkbox, Radio Buttons, Mulitple Selection @smoke", () => {
