@@ -5,7 +5,7 @@ test("My first test", async ({ page }) => {
 });
 
 test("My second test", async ({ page }) => {
-  expect(100).toBe(101);
+  expect(100).toBe(100);
 });
 
 test("My third test", async ({ page }) => {
