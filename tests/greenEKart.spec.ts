@@ -1,5 +1,5 @@
 import {test, expect} from "@playwright/test";
-import {GreenKart} from "../pages/greenKart";
+import {GreenKart} from "../pages/greenkart";
 
 
 test.describe("GreenKart App Testing", () => {

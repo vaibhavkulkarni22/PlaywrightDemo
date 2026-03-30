@@ -27,7 +27,7 @@ test("Valid login test", async ({ page }) => {
 
 test("Invalid login test", async ({ page }) => {});
 
-let a : number = 10;
+let a : number = 10; 
 a = 'Hello'; // Type 'string' is not assignable to type 'number'. --- IGNORE ---
 
 
