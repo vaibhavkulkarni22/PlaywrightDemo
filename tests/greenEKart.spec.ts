@@ -1,5 +1,5 @@
 import {test, expect} from "@playwright/test";
-import {GreenKart} from "../pages/greenkart";
+import {GreenKart} from "../pages/greenKart";
 
 
 test.describe("GreenKart App Testing", () => {
@@ -18,5 +18,6 @@ test.describe("GreenKart App Testing", () => {
         await greenKart.selectCountryAndAcceptTerms();
     
     });
+    
 
 });

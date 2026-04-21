@@ -29,3 +29,4 @@ function checkEvenOdd(num) {
 
 console.log("The number 7 is: " + checkEvenOdd(7));
 console.log("The number 10 is: " + checkEvenOdd(10));
+

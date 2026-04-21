@@ -64,9 +64,7 @@ test.describe("Handle Dropdown, Checkbox, Radio Buttons, Mulitple Selection @smo
     const radioButtonsCount = await radioButtonsLocator.count();
     console.log("Number of radio buttons:", radioButtonsCount);
 
-    const texts = await page
-      .locator("//div[contains(@class,'genders-div')]//label")
-      .allTextContents();
+    const texts = await page.locator("//div[contains(@class,'genders-div')]//label").allTextContents();
     texts.forEach((text) => console.log("Radio button text:", text));
 
     await page.locator("input[value='Female']").check();
@@ -74,9 +72,7 @@ test.describe("Handle Dropdown, Checkbox, Radio Buttons, Mulitple Selection @smo
     await page.waitForTimeout(2000);
   });
   test("Handle Multiple Selection @regression", async ({ page }) => {
-    await page
-      .locator("#hobbies")
-      .selectOption(["Playing", "Reading", "Swimming"]);
+    await page.locator("#hobbies").selectOption(["Playing", "Reading", "Swimming"]);
     await page.waitForTimeout(5000);
   });
 });

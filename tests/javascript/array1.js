@@ -25,19 +25,19 @@ for (let hero of superHeroes) {
 }
 
 // Add a new superhero to the array
-superHeroes.push("Spiderman");
+superHeroes.push("Spiderman"); // push method is used to add a new element at the end of the array
 console.log(superHeroes);
 
 // Remove a superhero from the array
-superHeroes.pop();
+superHeroes.pop(); // pop method is used to remove the last element from the array
 console.log(superHeroes);
 
 // Sort the array in alphabetical order
-superHeroes.sort();
+superHeroes.sort(); // sort method is used to sort the elements of the array in alphabetical order. It modifies the original array and returns a reference to the same array.
 console.log(superHeroes);
 
 // Reverse the array
-superHeroes.reverse();
+superHeroes.reverse(); // reverse method is used to reverse the order of the elements in the array. It modifies the original array and returns a reference to the same array.
 console.log(superHeroes);
 
 // 1st way Print average marks of the students using array

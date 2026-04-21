@@ -1,4 +1,6 @@
-let num = prompt("Enter a number: ");
+// let num = prompt("Enter a number: ");
+
+let num = 10;
 
 // Conditional Statements
 

@@ -1,4 +1,4 @@
-
+// Reduce is a method that executes a reducer function on each element of the array, resulting in a single output value.
 //Take a number n as input from user. Create an array of numbers from 1 to n.
 //case1: Use the reduce method to calculate sume of all numbers in the array.
 //case2: Use the reduce method to calculate the product of all numbers in the array.

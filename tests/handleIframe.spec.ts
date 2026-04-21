@@ -1,5 +1,11 @@
 import { test, expect } from "@playwright/test";
 
+
+// iframe is present in the webpage, then we need to switch to that frame before performing 
+// any action on the elements present inside the frame. 
+// In playwright there is no need to switch to the frame, we can directly perform action on 
+// the elements present inside the frame by using frame locator.
+
 test("Handling iFrames test", async ({ page }) => {
   await page.goto("https://docs.oracle.com/javase/8/docs/api/");
 

@@ -8,3 +8,13 @@ node_modules/
 /playwright/.auth/
 allure-report/
 allure-results/
+*.screenshot/
+videos/
+trace/
+1-screenshot-search.png
+2-screenshot-items.png
+3-screenshot-cart-verify.png
+4-screenshot-checkout.png
+5-screenshot-place-order.png
+6-screenshot-terms.png
+7-screenshot-proceed.png

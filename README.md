@@ -91,3 +91,24 @@ This project includes the following test scenarios:
 - File upload and download
 - Verifying error messages
 - Waiting for load state
+
+## BDD (Cucumber) Usage
+
+This project includes a Cucumber BDD scaffold that exercises the same `GreenKart` flow.
+
+Install dev dependencies (already added):
+```bash
+npm install
+```
+
+Run the BDD feature(s):
+```bash
+npm run bdd
+```
+
+If you get Playwright browser errors or want to run tests with real browsers, install browsers:
+```bash
+npx playwright install
+```
+
+CI notes: A sample GitHub Actions workflow is included at `.github/workflows/bdd.yml` which installs node, installs deps, installs Playwright browsers, and runs `npm run bdd`.

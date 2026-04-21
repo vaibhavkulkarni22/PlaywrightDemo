@@ -39,7 +39,8 @@ export class GreenKart {
         await this.searchItem.fill("Tomato");
         await this.searchButton.waitFor({ state: "visible" });
         await this.searchButton.click();
-        await this.page.waitForTimeout(3000);
+        await this.items.first().waitFor({ state: "visible" });
+        await this.page.screenshot({ path: `1-screenshot-search.png` });
     }
 
     async selectItemsFromSearchResults() {
@@ -53,12 +54,14 @@ export class GreenKart {
                 console.log("Clicked on ADD TO CART for: ", itemName);
             }
         }
-        await this.page.waitForTimeout(3000);
+        await this.page.screenshot({ path: `2-screenshot-items.png` });
+        await this.page.waitForLoadState("networkidle");
     }
 
     async verifyItemsInCart() {
         await this.cartIcon.click();
-        await this.page.waitForTimeout(3000);
+        await this.cartItems.first().waitFor({ state: "visible" });
+        await this.page.screenshot({ path: `3-screenshot-cart-verify.png` });
         const cartItemCount = await this.cartItems.count();
         console.log("Total items in cart: ", cartItemCount);
         for (let i = 0; i < cartItemCount; i++) {
@@ -69,18 +72,22 @@ export class GreenKart {
 
     async proceedToCheckout() {
         await this.proceedToCheckoutButton.click();
-        await this.page.waitForTimeout(3000);
+        await this.page.waitForLoadState("networkidle");
+        await this.page.screenshot({ path: `4-screenshot-checkout.png` });
     }   
     async placeOrder() {
         await expect(this.placeOrderButton).toBeVisible();
+        await this.page.screenshot({ path: `5-screenshot-place-order.png` });
         await this.placeOrderButton.click();
     }   
 
     async selectCountryAndAcceptTerms() {
         await this.countryDropdown.selectOption("India");
         await this.termsAndConditionsCheckbox.check();
+        await this.page.screenshot({ path: `6-screenshot-terms.png` });
         await this.proceedButton.click();
-        await this.page.waitForTimeout(3000);
+        await this.page.waitForLoadState("networkidle");
+        await this.page.screenshot({ path: `7-screenshot-proceed.png` });
     }
 
   }
