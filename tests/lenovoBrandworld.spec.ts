@@ -8,30 +8,30 @@ test.describe("Lenovo Brand World e2e Tests", () => {
         lenovoBrandWorldTest = new LenovoBrandWorldTest(page);
         await page.goto(lenovoBrandWorldTest.appUrl);
     });
-    test('Verify site switching from Rest of the World to China', async () => {
+    test('Verify site switching from Rest of the World to China @smoke', async () => {
         await lenovoBrandWorldTest.clickMarketIcon();
         await lenovoBrandWorldTest.selectChinaSite();
         await expect(lenovoBrandWorldTest.page).toHaveURL(/.*lenovo\.com\/ch/);
     });
 
-    test('Verify site switching from China to Rest of the World', async () => {
+    test('Verify site switching from China to Rest of the World @smoke', async () => {
         await lenovoBrandWorldTest.clickMarketIcon();
         await lenovoBrandWorldTest.selectRestOfTheWorldSite();
         await expect(lenovoBrandWorldTest.page).toHaveURL(/.*lenovo.com/);
     });
 
-    test('Verify search functionality', async () => {
+    test('Verify search functionality @smoke', async () => {
         await lenovoBrandWorldTest.searchForItem("Laptop");
         await expect(lenovoBrandWorldTest.page).toHaveURL(/.*lenovo\.com.*\?s=Laptop/);
     });
 
-    test('Verify empty search functionality', async () => {
+    test('Verify empty search functionality @smoke', async () => {
         await lenovoBrandWorldTest.emptySearch();
         await expect(lenovoBrandWorldTest.page).toHaveURL(/.*lenovo\.com.*\?s=/);
         await expect(lenovoBrandWorldTest.verifyEmptySearchTxtErr).toBeVisible();
     });
 
-    test('Verify no broken links on the page', async () => {
+    test('Verify no broken links on the page @smoke', async () => {
         const brokenLinks = await lenovoBrandWorldTest.checkForBrokenLinks();
         
         // All logging is handled in the POM method

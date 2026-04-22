@@ -125,13 +125,13 @@ export class LenovoBrandWorldTest {
 
                     if (isValid) {
                         validCount++;
-                        console.log(`✓ [VALID] Status: ${status} | Text: "${linkData.linkText}" | Parent: ${parentElement}\n`);
+                        console.log(`[VALID] Status: ${status} | Text: "${linkData.linkText}" | Parent: ${parentElement}\n`);
                     } else {
-                        console.log(`✗ [BROKEN] Status: ${status} | Text: "${linkData.linkText}" | Parent: ${parentElement}\n`);
+                        console.log(`[BROKEN] Status: ${status} | Text: "${linkData.linkText}" | Parent: ${parentElement}\n`);
                         brokenLinks.push({ url: href, status: status, linkText: linkData.linkText });
                     }
                 } catch (error) {
-                    console.log(`✗ [ERROR] URL: ${href} | Error: ${error}\n`);
+                    console.log(`[ERROR] URL: ${href} | Error: ${error}\n`);
                     allLinksData.push({
                         url: href,
                         status: 0,
