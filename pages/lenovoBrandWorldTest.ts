@@ -69,101 +69,63 @@ export class LenovoBrandWorldTest {
         }
 
         async checkForBrokenLinks() {
-            const allLinksData: { 
-                url: string; 
-                status: number; 
-                isValid: boolean; 
-                linkText: string; 
-                parentSelector: string }[] = [];
-            const brokenLinks: { 
-                url: string; 
-                status: number; 
-                linkText: string }[] = [];
-            const linkCount = await this.allLinks.count();
-            
-            console.log("\n========== LINK ANALYSIS REPORT ==========");
-            console.log(`Total links found on page: ${linkCount}\n`);
-            console.log("========== CHECKING ALL LINKS ==========\n");
-
+            const brokenLinks: { url: string; status: number; linkText: string }[] = [];
+            const handles = await this.allLinks.elementHandles();
+            const total = handles.length;
             let validCount = 0;
             let skippedCount = 0;
 
-            for (let i = 0; i < linkCount; i++) {
-                const href = await this.allLinks.nth(i).getAttribute("href");
-                const linkText = await this.allLinks.nth(i).textContent();
-                const parentElement = await this.allLinks.nth(i).evaluate((el: any) => el.parentElement?.tagName || "Unknown");
-                
-                // Skip empty, hash, and javascript links
-                if (!href || href.startsWith("#") || href.startsWith("javascript:")) {
+            console.log("\n========== LINK ANALYSIS REPORT ==========");
+            console.log(`Total links found on page: ${total}\n`);
+
+            for (let i = 0; i < total; i++) {
+                const handle = handles[i];
+                const { href, text, parent } = await handle.evaluate((el: HTMLElement) => ({
+                    href: el.getAttribute('href'),
+                    text: el.textContent?.trim() || '',
+                    parent: el.parentElement?.tagName || 'UNKNOWN'
+                })) as { href: string | null; text: string; parent: string };
+
+                if (!href) {
                     skippedCount++;
-                    console.log(`[SKIPPED] Index: ${i} | Parent: ${parentElement} | Text: "${linkText?.trim()}" | URL: ${href}`);
+                    console.log(`[SKIPPED ${i}] No href | Parent: ${parent} | Text: "${text}"`);
                     continue;
                 }
 
-                // Skip relative links that don't start with http
-                if (!href.startsWith("http")) {
+                const normalized = href.trim();
+                if (normalized.startsWith('#') || normalized.startsWith('javascript:') || !/^https?:\/\//i.test(normalized)) {
                     skippedCount++;
-                    console.log(`[SKIPPED] Index: ${i} | Parent: ${parentElement} | Text: "${linkText?.trim()}" | URL: ${href} (relative link)`);
+                    console.log(`[SKIPPED ${i}] ${normalized} | Parent: ${parent} | Text: "${text}"`);
                     continue;
                 }
 
                 try {
-                    console.log(`[CHECKING] Index: ${i} | URL: ${href}`);
-                    const response = await this.page.request.head(href);
-                    const status = response.status();
-                    const isValid = status < 400;
-
-                    const linkData = {
-                        url: href,
-                        status: status,
-                        isValid: isValid,
-                        linkText: linkText?.trim() || "No text",
-                        parentSelector: parentElement
-                    };
-
-                    allLinksData.push(linkData);
-
-                    if (isValid) {
-                        validCount++;
-                        console.log(`[VALID] Status: ${status} | Text: "${linkData.linkText}" | Parent: ${parentElement}\n`);
-                    } else {
-                        console.log(`[BROKEN] Status: ${status} | Text: "${linkData.linkText}" | Parent: ${parentElement}\n`);
-                        brokenLinks.push({ url: href, status: status, linkText: linkData.linkText });
+                    console.log(`[CHECKING ${i}] ${normalized}`);
+                    let response = await this.page.request.head(normalized);
+                    // Some servers disallow HEAD; fallback to GET if 405
+                    if (response.status() === 405) {
+                        response = await this.page.request.get(normalized);
                     }
-                } catch (error) {
-                    console.log(`[ERROR] URL: ${href} | Error: ${error}\n`);
-                    allLinksData.push({
-                        url: href,
-                        status: 0,
-                        isValid: false,
-                        linkText: linkText?.trim() || "No text",
-                        parentSelector: parentElement
-                    });
-                    brokenLinks.push({ url: href, status: 0, linkText: linkText?.trim() || "No text" });
+                    const status = response.status();
+                    if (status < 400) {
+                        validCount++;
+                        console.log(`[VALID ${i}] ${status} | "${text}" | ${parent}`);
+                    } else {
+                        console.log(`[BROKEN ${i}] ${status} | "${text}" | ${parent}`);
+                        brokenLinks.push({ url: normalized, status, linkText: text || 'No text' });
+                    }
+                } catch (err) {
+                    console.log(`[ERROR ${i}] ${normalized} | ${String(err)}`);
+                    brokenLinks.push({ url: normalized, status: 0, linkText: text || 'No text' });
                 }
             }
 
-            // Print Summary Report
-            console.log("\n========== SUMMARY REPORT ==========");
-            console.log(`Total Links Analyzed: ${allLinksData.length}`);
-            console.log(`Valid Links: ${validCount}`);
-            console.log(`Broken Links: ${brokenLinks.length}`);
-            console.log(`Skipped Links (hash, javascript, relative): ${skippedCount}`);
-            console.log(`Total Links on Page: ${linkCount}\n`);
-
-            if (brokenLinks.length > 0) {
-                console.log("========== BROKEN LINKS DETAIL ==========");
-                brokenLinks.forEach((link, index) => {
-                    console.log(`${index + 1}. URL: ${link.url}`);
-                    console.log(`   Status Code: ${link.status || "Connection Error"}`);
-                    console.log(`   Link Text: ${link.linkText}`);
-                    console.log("");
-                });
-            } else {
-                console.log("========== NO BROKEN LINKS FOUND ==========\n");
-            }
-
-            console.log("========== END OF REPORT ==========\n");
+            console.log("\n========== SUMMARY ==========");
+            console.log(`Analyzed: ${total - skippedCount}`);
+            console.log(`Valid: ${validCount}`);
+            console.log(`Broken: ${brokenLinks.length}`);
+            console.log(`Skipped: ${skippedCount}`);
+            console.log("========== END ==========\n");
 
             return brokenLinks;
         }

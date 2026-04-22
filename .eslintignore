@@ -1,0 +1,12 @@
+node_modules/
+allure-results/
+allure-report/
+playwright-report/
+test-results/
+downloads/
+.git/
+dist/
+build/
+*.min.js
+*.bundle.js
+*.spec.ts
